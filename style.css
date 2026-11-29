@@ -1,0 +1,393 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --purple: #a855f7;
+  --pink: #e879f9;
+  --dark: #090817;
+  --panel: #17132b;
+  --white: #f8f5ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+}
+
+button, a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  border-bottom: 1px solid #ffffff18;
+  background: #0d0a1c;
+}
+
+.brand {
+  color: white;
+  text-decoration: none;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.brand b {
+  color: var(--pink);
+}
+
+.brand-icon {
+  color: var(--pink);
+  margin-right: 7px;
+}
+
+.nav-label, .hero-badge, .section-tag {
+  color: #d8a4ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px 75px;
+  background:
+    radial-gradient(ellipse at 50% 30%, #7135a744, transparent 60%);
+}
+
+.hero-badge {
+  display: inline-block;
+  border: 1px solid #a855f755;
+  border-radius: 30px;
+  padding: 9px 17px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(42px, 11vw, 78px);
+  line-height: 1.2;
+  letter-spacing: 3px;
+  text-shadow: 0 0 30px #a855f766;
+}
+
+.hero h1 span {
+  color: var(--pink);
+}
+
+.hero-desc {
+  color: #bcb5d0;
+  max-width: 480px;
+  margin: 20px auto 30px;
+  font-size: 14px;
+}
+
+.main-button {
+  display: inline-block;
+  background: linear-gradient(110deg, #9333ea, #d946ef);
+  color: white;
+  padding: 14px 27px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 7px 25px #a855f744;
+  transition: .2s;
+}
+
+.main-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px #a855f777;
+}
+
+.hero-bottom {
+  margin-top: 45px;
+  color: #8d80a8;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.games-section, .play-section, .result-section {
+  padding: 55px 7%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2, .play-section h2, .result-section h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(23px, 6vw, 35px);
+  margin: 12px 0;
+}
+
+.section-heading h2 span {
+  color: var(--pink);
+}
+
+.section-desc {
+  color: #aaa1c0;
+  font-size: 13px;
+}
+
+.game-count {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--pink);
+  border: 1px solid #a855f755;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  background: linear-gradient(145deg, #21183b, #131023);
+  border: 1px solid #a855f733;
+  border-radius: 18px;
+  padding: 24px 15px;
+  color: white;
+  text-align: left;
+  transition: .2s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pink);
+  box-shadow: 0 8px 25px #a855f722;
+}
+
+.game-icon {
+  font-size: 35px;
+  margin-bottom: 13px;
+}
+
+.game-card h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.game-card p {
+  font-size: 11px;
+  color: #aaa1c0;
+}
+
+.menu-footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #817695;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.back-button, .action-button {
+  background: #251b3e;
+  color: white;
+  border: 1px solid #a855f755;
+  border-radius: 10px;
+  padding: 11px 16px;
+  margin-bottom: 25px;
+}
+
+.progress {
+  color: var(--pink);
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.question-card, .picture-card {
+  background: var(--panel);
+  border: 1px solid #a855f744;
+  border-radius: 18px;
+  padding: 28px 18px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.question-card h3 {
+  font-size: 18px;
+}
+
+.answer-list {
+  display: grid;
+  gap: 12px;
+}
+
+.answer-button {
+  padding: 15px;
+  border-radius: 12px;
+  background: #211936;
+  color: white;
+  border: 1px solid #ffffff18;
+  text-align: left;
+}
+
+.answer-button:hover {
+  border-color: var(--pink);
+}
+
+.answer-button:disabled {
+  opacity: .7;
+}
+
+.feedback {
+  min-height: 28px;
+  margin: 18px 0;
+  font-weight: 600;
+  color: var(--pink);
+}
+
+.picture-label {
+  color: var(--pink);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.picture-clue {
+  font-size: 55px;
+  margin: 25px 0;
+  letter-spacing: 10px;
+}
+
+.picture-instruction {
+  color: #aaa1c0;
+  font-size: 12px;
+}
+
+.word-slots, .letter-bank {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0;
+}
+
+.word-slot, .letter-button {
+  width: 35px;
+  height: 42px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.word-slot {
+  background: #241a3a;
+  border: 1px solid #a855f7;
+}
+
+.letter-button {
+  background: linear-gradient(135deg, #9333ea, #c026d3);
+  color: white;
+}
+
+.letter-button:disabled {
+  opacity: .25;
+}
+
+.picture-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.picture-actions button {
+  margin: 0;
+}
+
+.hint-button {
+  background: #492b69;
+}
+
+.result-section {
+  text-align: center;
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.result-icon {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid #ffffff18;
+  color: #8d80a8;
+  font-size: 11px;
+}
+
+.footer-logo {
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.footer-logo span {
+  color: var(--pink);
+}
+
+footer small {
+  display: block;
+  margin-top: 12px;
+}
+
+@media (max-width: 500px) {
+  .navbar {
+    padding: 17px 5%;
+  }
+
+  .nav-label {
+    font-size: 8px;
+  }
+
+  .games-section, .play-section, .result-section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .game-grid {
+    gap: 10px;
+  }
+
+  .game-card {
+    padding: 18px 12px;
+  }
+
+  .word-slot, .letter-button {
+    width: 30px;
+    height: 38px;
+  }
+}
