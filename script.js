@@ -118,6 +118,12 @@ function showQuiz() {
     let v = pool[(qIndex*7+k*13)%pool.length];
     if (!distractors.includes(v)) distractors.push(v);
   }
+  
+// Hubungkan tombol ke fungsi masing-masing
+$("quizNext").addEventListener("click", nextQuiz);
+$("pictureCheck").addEventListener("click", checkPicture);
+$("pictureNext").addEventListener("click", nextPicture);
+                  
 
   const opts = [correct,...distractors].sort(
     (a,b) => ((a.length*7+qIndex)%17)-((b.length*7+qIndex)%17)
