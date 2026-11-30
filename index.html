@@ -3,89 +3,77 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SKYLINE GAME</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <header class="navbar">
-  <a href="#" class="brand">
-    <span class="brand-icon">✦</span>
-    <span>SKYLINE <b>GAME</b></span>
-  </a>
-  <div class="nav-label">✦ GAMING UNIVERSE</div>
+  <a class="brand" href="#">✦ SKYLINE <span>GAME</span></a>
+  <small>GAMING UNIVERSE</small>
 </header>
 
 <main>
-  <section class="hero" id="hero">
-    <div class="hero-badge">✦ WELCOME TO SKYLINE ✦</div>
-    <h1>SKYLINE<br><span>GAME</span></h1>
-    <p class="hero-desc">Enter the world of games. Challenge your brain and prove your skills!</p>
-    <a href="#games" class="main-button">START PLAYING ➜</a>
-    <div class="hero-bottom">THINK ✦ PLAY ✦ WIN</div>
-  </section>
+<section class="hero" id="hero">
+  <p class="tag">✦ WELCOME TO SKYLINE ✦</p>
+  <h1>SKYLINE<br><span>GAME</span></h1>
+  <p>Challenge your brain. Play and have fun!</p>
+  <a class="main-btn" href="#games">MULAI BERMAIN</a>
+</section>
 
-  <section class="games-section" id="games">
-    <div class="section-heading">
-      <p class="section-tag">CHOOSE YOUR CHALLENGE</p>
-      <h2>PILIH <span>PERMAINAN</span></h2>
-      <p class="section-desc">Pilih permainan favoritmu dan mulai tantangan!</p>
-      <div class="game-count">04 GAMES</div>
-    </div>
-    <div class="game-grid" id="gameGrid"></div>
-    <div class="menu-footer">✦ CHOOSE YOUR GAME AND HAVE FUN ✦</div>
-  </section>
+<section class="games" id="games">
+  <p class="tag">CHOOSE YOUR CHALLENGE</p>
+  <h2>PILIH <span>PERMAINAN</span></h2>
+  <p class="muted">4 permainan · 200 pertanyaan</p>
+  <div id="gameGrid" class="game-grid"></div>
+</section>
 
-  <section class="play-section hidden" id="quizScreen">
-    <button class="back-button" onclick="goHome()">← KEMBALI</button>
-    <p class="section-tag">YOUR CHALLENGE</p>
-    <h2 id="quizTitle"></h2>
-    <p class="progress" id="quizProgress"></p>
-    <div class="question-card">
-      <h3 id="quizQuestion"></h3>
-    </div>
-    <div class="answer-list" id="quizAnswers"></div>
-    <p class="feedback" id="quizFeedback"></p>
-    <button class="main-button hidden" id="quizNext" onclick="nextQuizQuestion()">LANJUT ➜</button>
-  </section>
+<section id="quizScreen" class="screen hidden">
+  <button class="back" onclick="goHome()">← KEMBALI</button>
+  <p class="tag">YOUR CHALLENGE</p>
+  <h2 id="quizTitle"></h2>
+  <p id="quizProgress" class="muted"></p>
+  <div class="panel"><h3 id="quizQuestion"></h3></div>
+  <div id="quizAnswers" class="answers"></div>
+  <p id="quizFeedback" class="feedback"></p>
+  <button id="quizNext" class="main-btn hidden" onclick="nextQuiz()">LANJUT →</button>
+</section>
 
-  <section class="play-section hidden" id="pictureScreen">
-    <button class="back-button" onclick="goHome()">← KEMBALI</button>
-    <p class="section-tag">PICTURE PUZZLE</p>
-    <h2>TEBAK GAMBAR</h2>
-    <p class="progress" id="pictureProgress"></p>
+<section id="pictureScreen" class="screen hidden">
+  <button class="back" onclick="goHome()">← KEMBALI</button>
+  <p class="tag">PICTURE PUZZLE</p>
+  <h2>TEBAK GAMBAR</h2>
+  <p id="pictureProgress" class="muted"></p>
 
-    <div class="picture-card">
-      <p class="picture-label">✦ TEBAK GAMBAR BERIKUT ✦</p>
-      <div class="picture-clue" id="pictureClue"></div>
-      <p class="picture-instruction">Susun huruf untuk menemukan jawabannya!</p>
-    </div>
+  <div class="panel clue">
+    <p class="tag">TEBAK PETUNJUK INI</p>
+    <div id="pictureClue"></div>
+    <p class="muted">Ketik jawabanmu pada kolom di bawah.</p>
+  </div>
 
-    <div class="word-slots" id="wordSlots"></div>
-    <div class="letter-bank" id="letterBank"></div>
-    <p class="feedback" id="pictureFeedback"></p>
+  <label for="pictureInput">JAWABAN KAMU</label>
+  <input id="pictureInput" type="text"
+    placeholder="Ketik jawaban..."
+    autocomplete="off" autocapitalize="off">
 
-    <div class="picture-actions">
-      <button class="action-button" onclick="removeLetter()">⌫ HAPUS</button>
-      <button class="action-button hint-button" onclick="useHint()">💡 BANTUAN</button>
-    </div>
+  <button id="pictureCheck" class="main-btn" onclick="checkPicture()">CEK JAWABAN</button>
+  <p id="pictureFeedback" class="feedback"></p>
+  <button id="pictureNext" class="main-btn hidden" onclick="nextPicture()">LANJUT →</button>
+</section>
 
-    <button class="main-button hidden" id="pictureNext" onclick="nextPicture()">LEVEL BERIKUTNYA ➜</button>
-  </section>
-
-  <section class="result-section hidden" id="resultScreen">
-    <div class="result-icon">🏆</div>
-    <p class="section-tag">CHALLENGE COMPLETED</p>
-    <h2>GAME SELESAI!</h2>
-    <p id="resultText"></p>
-    <button class="main-button" onclick="goHome()">KEMBALI KE MENU</button>
-  </section>
+<section id="resultScreen" class="screen hidden">
+  <div class="trophy">🏆</div>
+  <p class="tag">CHALLENGE COMPLETED</p>
+  <h2>GAME SELESAI!</h2>
+  <p id="resultText"></p>
+  <button class="main-btn" onclick="goHome()">KEMBALI KE MENU</button>
+</section>
 </main>
 
 <footer>
-  <div class="footer-logo">SKYLINE <span>GAME</span></div>
+  <b>SKYLINE <span>GAME</span></b>
   <p>PLAY YOUR WAY · ENJOY EVERY CHALLENGE</p>
   <small>© 2026 SKYLINE GAME</small>
 </footer>
