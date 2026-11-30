@@ -3,81 +3,591 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SKYLINE GAME</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#100b24,#241044,#481b70);
+  color: white;
+  padding: 20px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.logo {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  background: linear-gradient(90deg,#d8a5ff,#fff,#a85cff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: #c9b4e9;
+  margin-top: 8px;
+}
+
+.panel {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 13px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg,#8b43d5,#6024a6);
+  transition: .2s;
+}
+
+button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+.mode {
+  min-height: 105px;
+  font-size: 16px;
+}
+
+.mode span {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.secondary {
+  background: #49345e;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.question {
+  font-size: 21px;
+  line-height: 1.5;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.emoji {
+  font-size: 65px;
+  text-align: center;
+  margin: 25px 0;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.15);
+  text-align: left;
+}
+
+.option.correct {
+  background: #167c52;
+}
+
+.option.wrong {
+  background: #a83248;
+}
+
+.option:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.feedback {
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.1);
+  line-height: 1.5;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #aa79d6;
+  outline: none;
+  font-size: 16px;
+  margin: 12px 0;
+}
+
+.progress {
+  color: #d6b9f5;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.bar {
+  height: 8px;
+  background: #44315c;
+  border-radius: 20px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: #c18aff;
+  width: 0%;
+  transition: .3s;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.score {
+  font-size: 38px;
+  font-weight: bold;
+  text-align: center;
+  color: #d6a9ff;
+  margin: 20px;
+}
+
+@media(max-width:450px) {
+  .logo {font-size: 30px;}
+  .modes {grid-template-columns: 1fr 1fr;}
+  .panel {padding: 16px;}
+}
+</style>
 </head>
+
 <body>
-<header class="navbar">
-  <a class="brand" href="#">✦ SKYLINE <span>GAME</span></a>
-  <small>GAMING UNIVERSE</small>
+<div class="container">
+
+<header>
+  <div class="logo">SKYLINE GAME</div>
+  <div class="subtitle">Play • Think • Challenge Yourself</div>
 </header>
 
-<main>
-<section class="hero" id="hero">
-  <p class="tag">✦ WELCOME TO SKYLINE ✦</p>
-  <h1>SKYLINE<br><span>GAME</span></h1>
-  <p>Challenge your brain. Play and have fun!</p>
-  <a class="main-btn" href="#games">MULAI BERMAIN</a>
+<section id="menu" class="panel">
+  <h2>🎮 Pilih Permainan</h2>
+  <div class="modes">
+    <button class="mode" onclick="startGame('emoji')">
+      <span>🤔</span>Tebak Emoji
+    </button>
+    <button class="mode" onclick="startGame('anime')">
+      <span>🌸</span>Tebak Anime
+    </button>
+    <button class="mode" onclick="startGame('knowledge')">
+      <span>🧠</span>Pengetahuan Umum
+    </button>
+    <button class="mode" onclick="startGame('picture')">
+      <span>🖼️</span>Tebak Gambar
+    </button>
+  </div>
 </section>
 
-<section class="games" id="games">
-  <p class="tag">CHOOSE YOUR CHALLENGE</p>
-  <h2>PILIH <span>PERMAINAN</span></h2>
-  <p class="muted">4 permainan · 200 pertanyaan</p>
-  <div id="gameGrid" class="game-grid"></div>
-</section>
+<section id="game" class="panel hidden">
+  <div class="progress">
+    <span id="progress">Soal 1/50</span>
+    <span id="score">Skor: 0</span>
+  </div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
 
-<section id="quizScreen" class="screen hidden">
-  <button class="back" onclick="goHome()">← KEMBALI</button>
-  <p class="tag">YOUR CHALLENGE</p>
-  <h2 id="quizTitle"></h2>
-  <p id="quizProgress" class="muted"></p>
-  <div class="panel"><h3 id="quizQuestion"></h3></div>
-  <div id="quizAnswers" class="answers"></div>
-  <p id="quizFeedback" class="feedback"></p>
-  <button id="quizNext" class="main-btn hidden" onclick="nextQuiz()">LANJUT →</button>
-</section>
+  <div id="emoji" class="emoji hidden"></div>
+  <div id="question" class="question"></div>
 
-<section id="pictureScreen" class="screen hidden">
-  <button class="back" onclick="goHome()">← KEMBALI</button>
-  <p class="tag">PICTURE PUZZLE</p>
-  <h2>TEBAK GAMBAR</h2>
-  <p id="pictureProgress" class="muted"></p>
+  <div id="options" class="options"></div>
 
-  <div class="panel clue">
-    <p class="tag">TEBAK PETUNJUK INI</p>
-    <div id="pictureClue"></div>
-    <p class="muted">Ketik jawabanmu pada kolom di bawah.</p>
+  <div id="pictureArea" class="hidden">
+    <input id="answerInput" type="text" placeholder="Ketik jawaban kamu...">
+    <button id="checkButton" onclick="checkPicture()" style="width:100%">
+      CEK JAWABAN
+    </button>
   </div>
 
-  <label for="pictureInput">JAWABAN KAMU</label>
-  <input id="pictureInput" type="text"
-    placeholder="Ketik jawaban..."
-    autocomplete="off" autocapitalize="off">
+  <div id="feedback" class="feedback hidden"></div>
 
-  <button id="pictureCheck" class="main-btn" onclick="checkPicture()">CEK JAWABAN</button>
-  <p id="pictureFeedback" class="feedback"></p>
-  <button id="pictureNext" class="main-btn hidden" onclick="nextPicture()">LANJUT →</button>
+  <div class="actions">
+    <button id="nextButton" class="hidden" onclick="nextQuestion()">LANJUT →</button>
+    <button class="secondary" onclick="backToMenu()">KELUAR</button>
+  </div>
 </section>
 
-<section id="resultScreen" class="screen hidden">
-  <div class="trophy">🏆</div>
-  <p class="tag">CHALLENGE COMPLETED</p>
-  <h2>GAME SELESAI!</h2>
-  <p id="resultText"></p>
-  <button class="main-btn" onclick="goHome()">KEMBALI KE MENU</button>
+<section id="result" class="panel hidden">
+  <h2 style="text-align:center">🏆 Permainan Selesai!</h2>
+  <div class="score" id="finalScore">0</div>
+  <p id="resultText" style="text-align:center"></p>
+  <div class="actions">
+    <button onclick="restartGame()">MAIN LAGI</button>
+    <button class="secondary" onclick="backToMenu()">MENU</button>
+  </div>
 </section>
-</main>
 
-<footer>
-  <b>SKYLINE <span>GAME</span></b>
-  <p>PLAY YOUR WAY · ENJOY EVERY CHALLENGE</p>
-  <small>© 2026 SKYLINE GAME</small>
-</footer>
+</div>
 
-<script src="script.js"></script>
-</body>
-</html>
+<script>
+const emojiQuestions = [
+["🌧️","Hujan",["Gerimis","Badai","Mendung"]],
+["☀️","Matahari",["Bulan","Bintang","Pelangi"]],
+["🌈","Pelangi",["Awan","Petir","Hujan"]],
+["❄️","Salju",["Es batu","Hujan","Kabut"]],
+["🌊","Ombak",["Sungai","Danau","Air terjun"]],
+["🌪️","Angin topan",["Angin sepoi","Hujan","Petir"]],
+["🌋","Gunung meletus",["Gempa bumi","Banjir","Longsor"]],
+["🌙","Bulan",["Matahari","Bintang","Planet"]],
+["⭐","Bintang",["Bulan","Matahari","Awan"]],
+["☁️","Awan",["Kabut","Asap","Hujan"]],
+["🔥","Api",["Asap","Arang","Lava"]],
+["💧","Air",["Minyak","Es","Uap"]],
+["🌳","Pohon",["Rumput","Bunga","Semak"]],
+["🌻","Bunga matahari",["Mawar","Melati","Anggrek"]],
+["🐱","Kucing",["Harimau","Singa","Macan tutul"]],
+["🐶","Anjing",["Serigala","Rubah","Kucing"]],
+["🦁","Singa",["Harimau","Macan tutul","Cheetah"]],
+["🐘","Gajah",["Badak","Kuda nil","Jerapah"]],
+["🦒","Jerapah",["Zebra","Kuda","Unta"]],
+["🐬","Lumba-lumba",["Paus","Hiu","Anjing laut"]],
+["🦈","Hiu",["Paus","Lumba-lumba","Pari"]],
+["🐢","Kura-kura",["Buaya","Komodo","Biawak"]],
+["🦋","Kupu-kupu",["Lebah","Capung","Nyamuk"]],
+["🐝","Lebah",["Tawon","Kupu-kupu","Lalat"]],
+["🐸","Katak",["Kodok","Salamander","Kadal"]],
+["🐍","Ular",["Cacing","Belut","Kadal"]],
+["🐧","Penguin",["Burung unta","Bebek","Angsa"]],
+["🦆","Bebek",["Angsa","Ayam","Kalkun"]],
+["🐔","Ayam",["Bebek","Angsa","Burung puyuh"]],
+["🐴","Kuda",["Keledai","Zebra","Unta"]],
+["🍎","Apel",["Pir","Jambu","Mangga"]],
+["🍌","Pisang",["Pepaya","Mangga","Nanas"]],
+["🍉","Semangka",["Melon","Pepaya","Blewah"]],
+["🍇","Anggur",["Ceri","Blueberry","Stroberi"]],
+["🍓","Stroberi",["Raspberry","Ceri","Anggur"]],
+["🍍","Nanas",["Mangga","Pepaya","Melon"]],
+["🥕","Wortel",["Lobak","Kentang","Ubi"]],
+["🥦","Brokoli",["Kembang kol","Kubis","Bayam"]],
+["🍕","Pizza",["Burger","Sandwich","Hot dog"]],
+["🍔","Burger",["Pizza","Sandwich","Kebab"]],
+["🍟","Kentang goreng",["Keripik","Onion ring","Nugget"]],
+["🍜","Mi",["Sup","Bubur","Soto"]],
+["🍣","Sushi",["Ramen","Sashimi","Tempura"]],
+["🍩","Donat",["Bagel","Muffin","Croissant"]],
+["🎂","Kue ulang tahun",["Cupcake","Brownies","Puding"]],
+["⚽","Sepak bola",["Basket","Voli","Tenis"]],
+["🏀","Bola basket",["Sepak bola","Voli","Rugbi"]],
+["🎾","Tenis",["Badminton","Squash","Tenis meja"]],
+["🚗","Mobil",["Bus","Truk","Motor"]],
+["✈️","Pesawat",["Helikopter","Jet","Roket"]]
+];
+
+const animeQuestions = [
+["Siapa tokoh utama Naruto?","Naruto Uzumaki",["Sasuke Uchiha","Sakura Haruno","Kakashi Hatake"]],
+["Siapa rival Naruto?","Sasuke Uchiha",["Gaara","Rock Lee","Neji Hyuga"]],
+["Siapa guru Tim 7?","Kakashi Hatake",["Jiraiya","Iruka","Orochimaru"]],
+["Apa nama desa Naruto?","Konoha",["Suna","Kiri","Iwa"]],
+["Siapa kakak Sasuke?","Itachi Uchiha",["Madara Uchiha","Obito Uchiha","Shisui Uchiha"]],
+["Siapa kapten Bajak Laut Topi Jerami?","Monkey D. Luffy",["Roronoa Zoro","Sanji","Usopp"]],
+["Siapa ahli pedang Topi Jerami?","Roronoa Zoro",["Sanji","Franky","Brook"]],
+["Apa nama kapal pertama Luffy?","Going Merry",["Thousand Sunny","Red Force","Moby Dick"]],
+["Siapa navigator Topi Jerami?","Nami",["Robin","Vivi","Perona"]],
+["Siapa koki Topi Jerami?","Sanji",["Zoro","Usopp","Franky"]],
+["Siapa tokoh utama Dragon Ball?","Son Goku",["Vegeta","Gohan","Trunks"]],
+["Siapa rival Goku?","Vegeta",["Piccolo","Krillin","Frieza"]],
+["Apa nama anak Goku?","Gohan",["Goten","Trunks","Broly"]],
+["Siapa tokoh utama Demon Slayer?","Tanjiro Kamado",["Zenitsu Agatsuma","Inosuke Hashibira","Giyu Tomioka"]],
+["Siapa adik Tanjiro?","Nezuko Kamado",["Kanao Tsuyuri","Shinobu Kocho","Mitsuri Kanroji"]],
+["Siapa Hashira Air?","Giyu Tomioka",["Rengoku","Sanemi","Tengen"]],
+["Siapa Hashira Api?","Kyojuro Rengoku",["Giyu Tomioka","Muichiro Tokito","Obanai Iguro"]],
+["Siapa tokoh utama Jujutsu Kaisen?","Yuji Itadori",["Megumi Fushiguro","Yuta Okkotsu","Satoru Gojo"]],
+["Siapa guru Yuji?","Satoru Gojo",["Kento Nanami","Suguru Geto","Toji Fushiguro"]],
+["Apa nama kutukan dalam tubuh Yuji?","Ryomen Sukuna",["Mahito","Jogo","Hanami"]],
+["Siapa tokoh utama My Hero Academia?","Izuku Midoriya",["Katsuki Bakugo","Shoto Todoroki","Tenya Iida"]],
+["Siapa pahlawan nomor satu di awal cerita?","All Might",["Endeavor","Hawks","Best Jeanist"]],
+["Siapa rival Deku?","Katsuki Bakugo",["Shoto Todoroki","Eijiro Kirishima","Denki Kaminari"]],
+["Siapa tokoh utama Attack on Titan?","Eren Yeager",["Armin Arlert","Jean Kirstein","Levi Ackerman"]],
+["Siapa sahabat Eren?","Armin Arlert",["Reiner Braun","Erwin Smith","Connie Springer"]],
+["Siapa prajurit terkuat umat manusia?","Levi Ackerman",["Mikasa Ackerman","Eren Yeager","Jean Kirstein"]],
+["Siapa tokoh utama Death Note?","Light Yagami",["L Lawliet","Near","Mello"]],
+["Siapa detektif yang menyelidiki Kira?","L Lawliet",["Near","Mello","Watari"]],
+["Apa nama buku milik Light?","Death Note",["Future Diary","Black Book","Soul Book"]],
+["Siapa tokoh utama Spy x Family?","Loid Forger",["Yor Forger","Anya Forger","Damian Desmond"]],
+["Siapa anak keluarga Forger?","Anya Forger",["Becky Blackbell","Yor Forger","Fiona Frost"]],
+["Apa kemampuan Anya?","Telepati",["Telekinesis","Menghilang","Mengendalikan api"]],
+["Siapa tokoh utama Haikyuu?","Shoyo Hinata",["Tobio Kageyama","Kei Tsukishima","Tadashi Yamaguchi"]],
+["Siapa setter Karasuno?","Tobio Kageyama",["Shoyo Hinata","Daichi Sawamura","Asahi Azumane"]],
+["Olahraga apa dalam Haikyuu?","Bola voli",["Bola basket","Sepak bola","Tenis"]],
+["Siapa tokoh utama Blue Lock?","Yoichi Isagi",["Meguru Bachira","Rin Itoshi","Seishiro Nagi"]],
+["Olahraga apa dalam Blue Lock?","Sepak bola",["Bola voli","Bola basket","Rugbi"]],
+["Siapa tokoh utama Tokyo Revengers?","Takemichi Hanagaki",["Manjiro Sano","Ken Ryuguji","Keisuke Baji"]],
+["Siapa pemimpin Toman?","Manjiro Sano",["Takemichi Hanagaki","Ken Ryuguji","Chifuyu Matsuno"]],
+["Siapa tokoh utama One Punch Man?","Saitama",["Genos","Garou","King"]],
+["Siapa murid Saitama?","Genos",["Garou","King","Mumen Rider"]],
+["Siapa tokoh utama Fullmetal Alchemist?","Edward Elric",["Alphonse Elric","Roy Mustang","Scar"]],
+["Siapa adik Edward?","Alphonse Elric",["Roy Mustang","Winry Rockbell","Ling Yao"]],
+["Siapa tokoh utama Sword Art Online?","Kirito",["Eugeo","Klein","Agil"]],
+["Siapa nama asli Kirito?","Kazuto Kirigaya",["Akihiko Kayaba","Eugeo","Klein"]],
+["Siapa tokoh utama Your Name?","Taki Tachibana",["Mitsuha Miyamizu","Tsukasa Fujii","Katsuhiko Teshigawara"]],
+["Siapa pasangan cerita Taki?","Mitsuha Miyamizu",["Sayaka Natori","Yotsuha Miyamizu","Miki Okudera"]],
+["Siapa tokoh utama Dr. Stone?","Senku Ishigami",["Taiju Oki","Chrome","Gen Asagiri"]],
+["Apa keahlian utama Senku?","Ilmu pengetahuan",["Ilmu pedang","Memasak","Musik"]],
+["Siapa tokoh utama Chainsaw Man?","Denji",["Aki Hayakawa","Angel Devil","Kishibe"]]
+];
+
+const knowledgeQuestions = [
+["Planet terbesar di tata surya?","Jupiter",["Saturnus","Neptunus","Uranus"]],
+["Planet yang dikenal sebagai planet merah?","Mars",["Venus","Merkurius","Jupiter"]],
+["Planet terdekat dari Matahari?","Merkurius",["Venus","Bumi","Mars"]],
+["Satelit alami Bumi?","Bulan",["Matahari","Mars","Venus"]],
+["Bintang pusat tata surya?","Matahari",["Bulan","Sirius","Polaris"]],
+["Samudra terbesar di dunia?","Samudra Pasifik",["Samudra Atlantik","Samudra Hindia","Samudra Arktik"]],
+["Samudra di sebelah barat Indonesia?","Samudra Hindia",["Samudra Pasifik","Samudra Atlantik","Samudra Arktik"]],
+["Benua terbesar di dunia?","Asia",["Afrika","Eropa","Australia"]],
+["Benua terkecil di dunia?","Australia",["Eropa","Antarktika","Amerika Selatan"]],
+["Gunung tertinggi di dunia?","Gunung Everest",["K2","Kilimanjaro","Elbrus"]],
+["Negara dengan Menara Eiffel?","Prancis",["Italia","Jerman","Spanyol"]],
+["Ibu kota Jepang?","Tokyo",["Osaka","Kyoto","Nagoya"]],
+["Ibu kota Thailand?","Bangkok",["Hanoi","Manila","Phnom Penh"]],
+["Ibu kota Australia?","Canberra",["Sydney","Melbourne","Perth"]],
+["Ibu kota Korea Selatan?","Seoul",["Busan","Incheon","Daegu"]],
+["Negara asal Menara Pisa?","Italia",["Prancis","Yunani","Spanyol"]],
+["Mata uang Jepang?","Yen",["Won","Yuan","Baht"]],
+["Mata uang Amerika Serikat?","Dolar",["Euro","Pound","Yen"]],
+["Bahasa resmi Brasil?","Portugis",["Spanyol","Inggris","Prancis"]],
+["Negara dengan piramida Giza?","Mesir",["Meksiko","Yunani","India"]],
+["Hewan terbesar di dunia?","Paus biru",["Gajah Afrika","Hiu paus","Jerapah"]],
+["Hewan tercepat di darat?","Cheetah",["Singa","Kuda","Macan tutul"]],
+["Mamalia yang bisa terbang?","Kelelawar",["Tupai","Lemur","Monyet"]],
+["Hewan yang menghasilkan madu?","Lebah",["Semut","Kupu-kupu","Capung"]],
+["Hewan dengan leher panjang?","Jerapah",["Zebra","Unta","Kuda"]],
+["Organ untuk memompa darah?","Jantung",["Paru-paru","Hati","Ginjal"]],
+["Organ untuk bernapas?","Paru-paru",["Jantung","Lambung","Pankreas"]],
+["Jumlah tulang manusia dewasa?","206",["201","212","220"]],
+["Zat yang dibutuhkan tumbuhan untuk fotosintesis?","Karbon dioksida",["Oksigen","Nitrogen","Helium"]],
+["Gas yang dibutuhkan manusia untuk bernapas?","Oksigen",["Karbon dioksida","Nitrogen","Hidrogen"]],
+["Rumus kimia air?","H2O",["CO2","O2","NaCl"]],
+["Lambang kimia emas?","Au",["Ag","Fe","Cu"]],
+["Lambang kimia besi?","Fe",["Au","Ag","Zn"]],
+["Alat untuk mengukur suhu?","Termometer",["Barometer","Higrometer","Anemometer"]],
+["Alat untuk melihat benda sangat kecil?","Mikroskop",["Teleskop","Periskop","Binokular"]],
+["Satuan kuat arus listrik?","Ampere",["Volt","Watt","Ohm"]],
+["Satuan gaya?","Newton",["Joule","Watt","Pascal"]],
+["Pencipta lampu pijar yang terkenal?","Thomas Edison",["Alexander Graham Bell","Nikola Tesla","James Watt"]],
+["Penemu telepon yang dikenal luas?","Alexander Graham Bell",["Thomas Edison","Isaac Newton","Galileo Galilei"]],
+["Proklamasi Indonesia dibacakan tahun?","1945",["1942","1950","1965"]],
+["Tanggal kemerdekaan Indonesia?","17 Agustus 1945",["1 Juni 1945","10 November 1945","20 Mei 1908"]],
+["Presiden pertama Indonesia?","Soekarno",["Soeharto","B.J. Habibie","Mohammad Hatta"]],
+["Dasar negara Indonesia?","Pancasila",["UUD 1945","Bhinneka Tunggal Ika","Sumpah Pemuda"]],
+["Lambang negara Indonesia?","Garuda Pancasila",["Harimau Sumatra","Komodo","Burung Cenderawasih"]],
+["Jumlah sila Pancasila?","5",["4","6","7"]],
+["Kitab suci umat Islam?","Al-Qur'an",["Injil","Weda","Tripitaka"]],
+["Olahraga dengan raket dan kok?","Badminton",["Tenis","Squash","Tenis meja"]],
+["Jumlah pemain sepak bola satu tim di lapangan?","11",["9","10","12"]],
+["Jumlah warna pelangi yang umum dikenal?","7",["5","6","8"]],
+["Hari Bumi diperingati setiap?","22 April",["5 Juni","21 Maret","10 Desember"]]
+];
+
+const pictureQuestions = [
+["🍎","Apel"],["🍌","Pisang"],["🍉","Semangka"],
+["🍇","Anggur"],["🍓","Stroberi"],["🍍","Nanas"],
+["🥕","Wortel"],["🥦","Brokoli"],["🍕","Pizza"],
+["🍔","Burger"],["🍟","Kentang goreng"],["🍩","Donat"],
+["🐱","Kucing"],["🐶","Anjing"],["🦁","Singa"],
+["🐘","Gajah"],["🦒","Jerapah"],["🐬","Lumba-lumba"],
+["🦈","Hiu"],["🐢","Kura-kura"],["🦋","Kupu-kupu"],
+["🐝","Lebah"],["🐸","Katak"],["🐍","Ular"],
+["🐧","Penguin"],["🦆","Bebek"],["🐔","Ayam"],
+["🐴","Kuda"],["🌻","Bunga matahari"],["🌈","Pelangi"],
+["☀️","Matahari"],["🌙","Bulan"],["⭐","Bintang"],
+["🌊","Ombak"],["🔥","Api"],["❄️","Salju"],
+["🚗","Mobil"],["✈️","Pesawat"],["🚲","Sepeda"],
+["🚂","Kereta api"],["🚢","Kapal"],["🏀","Bola basket"],
+["⚽","Sepak bola"],["🎾","Tenis"],["🎸","Gitar"],
+["🎹","Piano"],["📷","Kamera"],["⌚","Jam tangan"],
+["📚","Buku"],["🎂","Kue ulang tahun"]
+];
+
+const games = {
+  emoji: emojiQuestions,
+  anime: animeQuestions,
+  knowledge: knowledgeQuestions,
+  picture: pictureQuestions
+};
+
+const titles = {
+  emoji:"Tebak Emoji",
+  anime:"Tebak Anime",
+  knowledge:"Pengetahuan Umum",
+  picture:"Tebak Gambar"
+};
+
+let currentMode = "";
+let currentIndex = 0;
+let currentScore = 0;
+let answered = false;
+
+function shuffle(array) {
+  const copy = [...array];
+  for(let i=copy.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function startGame(mode) {
+  currentMode=mode;
+  currentIndex=0;
+  currentScore=0;
+  $("menu").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  showQuestion();
+}
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function showQuestion() {
+  answered=false;
+  const data=games[currentMode][currentIndex];
+
+  $("progress").textContent=`Soal ${currentIndex+1}/50`;
+  $("score").textContent=`Skor: ${currentScore}`;
+  $("fill").style.width=`${(currentIndex/50)*100}%`;
+  $("feedback").classList.add("hidden");
+  $("nextButton").classList.add("hidden");
+
+  if(currentMode==="picture") {
+    $("emoji").classList.remove("hidden");
+    $("emoji").textContent=data[0];
+    $("question").textContent="Gambar apakah ini?";
+    $("options").classList.add("hidden");
+    $("pictureArea").classList.remove("hidden");
+    $("answerInput").value="";
+    $("answerInput").disabled=false;
+    $("checkButton").disabled=false;
+    $("checkButton").style.opacity="1";
+  } else {
+    $("pictureArea").classList.add("hidden");
+    $("options").classList.remove("hidden");
+
+    if(currentMode==="emoji") {
+      $("emoji").classList.remove("hidden");
+      $("emoji").textContent=data[0];
+      $("question").textContent="Tebak arti emoji berikut!";
+    } else {
+      $("emoji").classList.add("hidden");
+      $("question").textContent=data[0];
+    }
+
+    const answers=shuffle([data[1],...data[2]]);
+    $("options").innerHTML="";
+
+    answers.forEach(answer=>{
+      const button=document.createElement("button");
+      button.className="option";
+      button.textContent=answer;
+      button.onclick=()=>checkChoice(answer,button);
+      $("options").appendChild(button);
+    });
+  }
+}
+
+function checkChoice(answer,button) {
+  if(answered) return;
+  answered=true;
+
+  const data=games[currentMode][currentIndex];
+  const correct=data[1];
+
+  document.querySelectorAll(".option").forEach(option=>{
+    option.disabled=true;
+    if(option.textContent===correct) option.classList.add("correct");
+  });
+
+  if(answer===correct) {
+    currentScore++;
+    $("feedback").textContent="🎉 Benar! Jawaban kamu tepat.";
+  } else {
+    button.classList.add("wrong");
+    $("feedback").textContent=`❌ Belum tepat. Jawaban yang benar: ${correct}`;
+  }
+
+  showFeedback();
+}
+
+function checkPicture() {
+  if(answered) return;
+
+  const answer=$("answerInput").value.trim();
+  if(!answer) {
+    $("feedback").textContent="Isi jawaban terlebih dahulu!";
+    $("feedback").classList.remove("hidden");
+    return;
+  }
+
+  answered=true;
+  const correct=games.picture[currentIndex][1];
+
+  const normalize=text=>text.toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(normalize(answer)===normalize(correct)) {
+    currentScore++;
+    $("feedback").textContent="🎉 Benar! Jawaban kamu tepat.";
+  } else {
+    $("feedback").textContent=`❌ Belum tepat. Jawaban yang benar: ${correct}`;
+  }
+
+  $("answerInput").disabled=true;
+  $("checkButton").disabled=true;
+  $("checkButton").style.opacity=".5";
+  showFeedback();
+}
+
+function showFeedback() {
+  $("feedback").classList.remove("hidden");
+  $("nextButton").classList.remove("hidden");
+  $("score").t
