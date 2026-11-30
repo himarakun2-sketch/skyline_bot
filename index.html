@@ -4,150 +4,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#7744ad">
   <title>SKYLINE GAME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <main class="app">
-    <header class="header">
-      <div class="brand">SKYLINE<span> GAME</span></div>
-      <p class="tagline">A little challenge, a lot of fun.</p>
-    </header>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">S</span> SKYLINE GAME</div>
+  <span class="top-label">✦ MINI GAME ARENA</span>
+</header>
 
-    <section id="homeScreen" class="screen">
-      <div class="welcome">
-        <p class="eyebrow">WELCOME TO</p>
-        <h1>Make your<br><span>moment fun.</span></h1>
-        <p class="welcome-text">
-          Pilih permainan favoritmu dan uji kemampuanmu!
-        </p>
+<main>
+
+  <section id="home" class="screen hero">
+    <div class="hero-content">
+      <span class="eyebrow">YOUR DAILY BRAIN BREAK</span>
+      <h1>SKYLINE<br><span>GAME.</span></h1>
+      <p>Asah pengetahuan, uji ingatan, dan tantang dirimu dalam empat permainan seru.</p>
+      <button id="startButton" class="primary-btn">
+        MULAI BERMAIN <span>↗</span>
+      </button>
+      <div class="hero-info">✦ 4 GAME　 ✦ 50 SOAL / GAME　 ✦ FREE TO PLAY</div>
+    </div>
+    <div class="hero-art">
+      <div class="art-circle">
+        <div class="art-inner">SG</div>
+      </div>
+      <span class="floating one">✦ THINK FAST</span>
+      <span class="floating two">50 QUESTIONS</span>
+      <span class="spark">✧</span>
+    </div>
+  </section>
+
+  <section id="games" class="screen hidden">
+    <div class="section-heading">
+      <span class="eyebrow">CHOOSE YOUR CHALLENGE</span>
+      <h2>Pilih <span>permainan.</span></h2>
+      <p>Empat tantangan, satu tempat. Pilih permainan favoritmu.</p>
+    </div>
+
+    <div class="game-grid">
+      <button class="game-card knowledge" data-mode="knowledge">
+        <span class="card-number">01 / QUIZ</span>
+        <span class="game-icon">◈</span>
+        <strong>Pengetahuan<br>Umum</strong>
+        <small>IPA · IPS · Astronomi · Sekolah</small>
+        <span class="card-bottom">50 PERTANYAAN ↗</span>
+      </button>
+
+      <button class="game-card anime" data-mode="anime">
+        <span class="card-number">02 / ANIME</span>
+        <span class="game-icon">✧</span>
+        <strong>Tebak<br>Anime</strong>
+        <small>Karakter dan dunia anime populer</small>
+        <span class="card-bottom">50 PERTANYAAN ↗</span>
+      </button>
+
+      <button class="game-card picture" data-mode="picture">
+        <span class="card-number">03 / PUZZLE</span>
+        <span class="game-icon">▧</span>
+        <strong>Tebak<br>Gambar</strong>
+        <small>Tebak jawaban dari petunjuk emoji</small>
+        <span class="card-bottom">50 PERTANYAAN ↗</span>
+      </button>
+
+      <button class="game-card province" data-mode="province">
+        <span class="card-number">04 / INDONESIA</span>
+        <span class="game-icon">⌖</span>
+        <strong>Tebak<br>Provinsi</strong>
+        <small>Kenali provinsi di Indonesia</small>
+        <span class="card-bottom">50 PERTANYAAN ↗</span>
+      </button>
+    </div>
+
+    <button id="backHome" class="back-btn">← KEMBALI</button>
+  </section>
+
+  <section id="play" class="screen hidden">
+    <div class="play-top">
+      <button id="quitButton" class="back-btn">← KELUAR</button>
+      <span id="modeLabel">GAME</span>
+      <span id="scoreLive">SKOR 0</span>
+    </div>
+
+    <div class="progress-info">
+      <span id="questionCount">PERTANYAAN 01 / 50</span>
+      <span id="progressPercent">2%</span>
+    </div>
+    <div class="progress-track"><div id="progressFill"></div></div>
+
+    <article class="question-panel">
+      <span id="questionKicker" class="question-kicker">QUIZ</span>
+
+      <div id="pictureClue" class="picture-clue hidden"></div>
+
+      <h2 id="questionText">Pertanyaan muncul di sini.</h2>
+
+      <div id="answerOptions" class="answer-options"></div>
+
+      <div id="typingArea" class="hidden">
+        <label for="pictureAnswer">TULIS JAWABANMU</label>
+        <div class="typing-row">
+          <input id="pictureAnswer" type="text" placeholder="Ketik jawaban di sini..." autocomplete="off">
+          <button id="checkPicture" class="check-btn">CEK ↗</button>
+        </div>
       </div>
 
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">LET'S PLAY</p>
-          <h2>Pilih permainan</h2>
-        </div>
-        <span class="game-count">04 GAMES</span>
+      <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+
+      <div class="question-actions">
+        <span id="answerHint">Pilih satu jawaban yang tepat.</span>
+        <button id="nextButton" class="primary-btn hidden">LANJUT →</button>
       </div>
+    </article>
+  </section>
 
-      <div class="game-grid">
-        <button class="game-card" data-mode="emoji">
-          <span class="game-icon">💭</span>
-          <span class="game-name">Tebak Emoji</span>
-          <span class="game-desc">Tebak arti dari kombinasi emoji.</span>
-          <span class="game-arrow">Mulai bermain ↗</span>
-        </button>
+  <section id="result" class="screen result hidden">
+    <span class="eyebrow">CHALLENGE COMPLETED</span>
+    <h2>Permainan<br><span>selesai.</span></h2>
+    <p id="resultMode"></p>
 
-        <button class="game-card" data-mode="anime">
-          <span class="game-icon">🌸</span>
-          <span class="game-name">Tebak Anime</span>
-          <span class="game-desc">Uji ingatanmu tentang dunia anime.</span>
-          <span class="game-arrow">Mulai bermain ↗</span>
-        </button>
+    <div class="result-score">
+      <small>SKOR AKHIR</small>
+      <strong id="finalScore">0/50</strong>
+      <span id="scoreDetail"></span>
+    </div>
 
-        <button class="game-card" data-mode="general">
-          <span class="game-icon">🧠</span>
-          <span class="game-name">Pengetahuan Umum</span>
-          <span class="game-desc">Seberapa luas wawasanmu?</span>
-          <span class="game-arrow">Mulai bermain ↗</span>
-        </button>
+    <button id="retryButton" class="primary-btn">MAIN LAGI ↻</button>
+    <button id="menuButton" class="secondary-btn">PILIH GAME LAIN</button>
+  </section>
 
-        <button class="game-card" data-mode="picture">
-          <span class="game-icon">🖼️</span>
-          <span class="game-name">Tebak Gambar</span>
-          <span class="game-desc">Perhatikan petunjuk dan ketik jawaban.</span>
-          <span class="game-arrow">Mulai bermain ↗</span>
-        </button>
-      </div>
+</main>
 
-      <footer>SKYLINE GAME · PLAY YOUR WAY</footer>
-    </section>
+<footer>© 2026 SKYLINE GAME <span>MADE FOR CURIOUS MINDS ✦</span></footer>
 
-    <section id="quizScreen" class="screen hidden">
-      <button class="back-button" data-action="home">← Kembali ke menu</button>
-
-      <div class="game-panel">
-        <div class="quiz-top">
-          <div>
-            <p class="eyebrow">CURRENT GAME</p>
-            <h2 id="quizTitle">Tebak Emoji</h2>
-          </div>
-          <div class="score-chip">⭐ <span id="quizScore">0</span></div>
-        </div>
-
-        <div class="progress-info">
-          <span id="quizProgress">Pertanyaan 1/50</span>
-          <span id="quizPercent">2%</span>
-        </div>
-        <div class="progress-track">
-          <div id="quizProgressBar" class="progress-fill"></div>
-        </div>
-
-        <div id="quizEmoji" class="quiz-emoji hidden"></div>
-        <div id="quizQuestion" class="question-text"></div>
-
-        <div id="quizAnswers" class="answer-list"></div>
-
-        <div id="quizFeedback" class="feedback hidden"></div>
-
-        <button id="quizNext" class="primary-button hidden">
-          Pertanyaan berikutnya <span>→</span>
-        </button>
-      </div>
-    </section>
-
-    <section id="pictureScreen" class="screen hidden">
-      <button class="back-button" data-action="home">← Kembali ke menu</button>
-
-      <div class="game-panel">
-        <div class="quiz-top">
-          <div>
-            <p class="eyebrow">CURRENT GAME</p>
-            <h2>Tebak Gambar</h2>
-          </div>
-          <div class="score-chip">🖼️ <span id="pictureProgress">Level 1/50</span></div>
-        </div>
-
-        <div class="progress-track">
-          <div id="pictureProgressBar" class="progress-fill"></div>
-        </div>
-
-        <p class="picture-instruction">Perhatikan petunjuk berikut!</p>
-        <div id="pictureClue" class="picture-clue"></div>
-
-        <label class="input-label" for="pictureInput">Jawaban kamu</label>
-        <input id="pictureInput" class="answer-input"
-          type="text" placeholder="Ketik jawaban di sini..."
-          autocomplete="off">
-
-        <button id="pictureCheck" class="primary-button">
-          CEK JAWABAN
-        </button>
-
-        <div id="pictureFeedback" class="feedback hidden"></div>
-
-        <button id="pictureNext" class="primary-button hidden">
-          Lanjut ke level berikutnya <span>→</span>
-        </button>
-      </div>
-    </section>
-
-    <section id="resultScreen" class="screen hidden">
-      <div class="result-panel">
-        <div class="result-icon">🏆</div>
-        <p class="eyebrow">GAME COMPLETED</p>
-        <h2>Permainan selesai!</h2>
-        <p id="resultText" class="result-text"></p>
-        <button id="playAgain" class="primary-button">Main lagi ↻</button>
-        <button class="secondary-button" data-action="home">Kembali ke menu</button>
-      </div>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
-  </html>
-                                                    
+    </html>
+  
