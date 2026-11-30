@@ -101,33 +101,3 @@ SKYLINE BOT ACTIVE!`
           });
         }
       }
-
-      if (command === ".quiz") {
-        await sock.sendMessage(chat, {
-          text: "🌍 QUIZ\n\nApa ibu kota Indonesia?\n\nJawab: .jawab jakarta"
-        });
-      }
-
-      if (command === ".pantun") {
-        await sock.sendMessage(chat, {
-          text: "🌸 Pergi ke pasar membeli ketan,\nPulangnya membawa buah delima.\nSKYLINE BOT siap menemani kalian,\nBikin grup makin ramai bersama!"
-        });
-      }
-
-      if (command === ".fact") {
-        await sock.sendMessage(chat, {
-          text: "💡 FAKTA UNIK\nGurita memiliki tiga jantung!"
-        });
-      }
-
-      if (command === ".jodoh") {
-        await sock.sendMessage(chat, {
-          text: "💞 Fitur kecocokan SKYLINE akan segera hadir!"
-        });
-      }
-    }
-  });
-}
-
-startBot().catch(console.error);
-    
