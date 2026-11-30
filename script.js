@@ -1,3 +1,4 @@
+
 const $ = (id) => document.getElementById(id);
 
 // ==========================================
@@ -233,30 +234,30 @@ const provinceQuestions = [
 // ==========================================
 
 const modes = {
-knowledge: {
-title: "PENGETAHUAN UMUM",
-kicker: "SCHOOL KNOWLEDGE",
-data: knowledgeQuestions,
-type: "choice"
-},
-anime: {
-title: "TEBAK ANIME",
-kicker: "ANIME CHALLENGE",
-data: animeQuestions,
-type: "choice"
-},
-picture: {
-title: "TEBAK GAMBAR",
-kicker: "PICTURE RIDDLE",
-data: pictureQuestions,
-type: "typing"
-},
-province: {
-title: "TEBAK PROVINSI",
-kicker: "INDONESIA QUIZ",
-data: provinceQuestions,
-type: "choice"
-}
+  knowledge: {
+    title: "PENGETAHUAN UMUM",
+    kicker: "SCHOOL KNOWLEDGE",
+    data: knowledgeQuestions,
+    type: "choice"
+  },
+  anime: {
+    title: "TEBAK ANIME",
+    kicker: "ANIME CHALLENGE",
+    data: animeQuestions,
+    type: "choice"
+  },
+  picture: {
+    title: "TEBAK GAMBAR",
+    kicker: "PICTURE RIDDLE",
+    data: pictureQuestions,
+    type: "typing"
+  },
+  province: {
+    title: "TEBAK PROVINSI",
+    kicker: "INDONESIA QUIZ",
+    data: provinceQuestions,
+    type: "choice"
+  }
 };
 
 let currentMode = null;
@@ -269,41 +270,42 @@ let locked = false;
 // ==========================================
 
 function showScreen(screenId) {
-["home", "games", "play", "result"].forEach((id) => {
-const screen = $(id);
-if (screen) {
-screen.classList.toggle("hidden", id !== screenId);
-}
-});
+  ["home", "games", "play", "result"].forEach((id) => {
+    const screen = $(id);
+    if (screen) {
+      screen.classList.toggle("hidden", id !== screenId);
+    }
+  });
 }
 
 function shuffle(array) {
-const result = [...array];
+  const result = [...array];
 
-for (let i = result.length - 1; i > 0; i--) {
-const j = Math.floor(Math.random() * (i + 1));
-[result[i], result[j]] = [result[j], result[i]];
-}
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
 
-return result;
+  return result;
 }
 
 function setFeedback(message, type) {
-const feedback = $("feedback");
-feedback.textContent = message;
-feedback.className = "feedback " + type;
-feedback.classList.remove("hidden");
+  const feedback = $("feedback");
+  feedback.textContent = message;
+  feedback.className = "feedback " + type;
+  feedback.classList.remove("hidden");
 }
 
 function updateProgress() {
-const total = modes[currentMode].data.length;
-const number = currentIndex + 1;
-const percent = (number / total) * 100;
+  const total = modes[currentMode].data.length;
+  const number = currentIndex + 1;
+  const percent = (number / total) * 100;
 
-$("questionCount").textContent = ${number} / ${total};
-$("scoreLive").textContent = score;
-$("progressPercent").textContent = ${Math.round(percent)}%;
-$("progressFill").style.width = ${percent}%;
+  // PERBAIKAN SINTAKS DI BAGIAN INI
+  $("questionCount").textContent = `${number} / ${total}`;
+  $("scoreLive").textContent = `SKOR ${score}`;
+  $("progressPercent").textContent = `${Math.round(percent)}%`;
+  $("progressFill").style.width = `${percent}%`;
 }
 
 // ==========================================
@@ -311,16 +313,16 @@ $("progressFill").style.width = ${percent}%;
 // ==========================================
 
 function startGame(mode) {
-if (!modes[mode]) return;
+  if (!modes[mode]) return;
 
-currentMode = mode;
-currentIndex = 0;
-score = 0;
-locked = false;
+  currentMode = mode;
+  currentIndex = 0;
+  score = 0;
+  locked = false;
 
-$("modeLabel").textContent = modes[mode].title;
-showScreen("play");
-renderQuestion();
+  $("modeLabel").textContent = modes[mode].title;
+  showScreen("play");
+  renderQuestion();
 }
 
 // ==========================================
@@ -328,26 +330,26 @@ renderQuestion();
 // ==========================================
 
 function renderQuestion() {
-const mode = modes[currentMode];
-const question = mode.data[currentIndex];
+  const mode = modes[currentMode];
+  const question = mode.data[currentIndex];
 
-if (!question) {
-finishGame();
-return;
-}
+  if (!question) {
+    finishGame();
+    return;
+  }
 
-locked = false;
+  locked = false;
 
-updateProgress();
+  updateProgress();
 
-$("questionKicker").textContent = mode.kicker;
-$("questionText").textContent = question[0];
+  $("questionKicker").textContent = mode.kicker;
+  $("questionText").textContent = question[0];
 
-$("feedback").textContent = "";
-$("feedback").className = "feedback hidden";
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback hidden";
 
-$("answerHint").textContent = "";
-  
+  $("answerHint").textContent = "";
+
   $("nextButton").classList.add("hidden");
   $("answerOptions").innerHTML = "";
   $("answerOptions").classList.add("hidden");
@@ -541,4 +543,4 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", setupGame);
 } else {
   setupGame();
-  }
+}
